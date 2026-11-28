@@ -16,13 +16,14 @@ export async function generateMetadata({
   params,
 }: NotesPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = slug[0] === "all" ? undefined : slug[0];
+  const currentSlug = slug[0] ?? "all";
+  const displayCategory = currentSlug === "all" ? "All" : currentSlug;
   return {
-    title: `${category}`,
-    description: `Now you are on page by chosen category: ${category}`,
+    title: `${displayCategory}`,
+    description: `Now you are on page by chosen category: ${displayCategory}`,
     openGraph: {
-      title: `NoteHub filted by category: ${category}`,
-      description: `Now you are on page by chosen category: ${category}`,
+      title: `NoteHub filted by category: ${displayCategory}`,
+      description: `Now you are on page by chosen category: ${displayCategory}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
@@ -31,7 +32,7 @@ export async function generateMetadata({
           alt: "NoteHub app picture",
         },
       ],
-      url: `/notes/filter/${category}`,
+      url: "https://notehub.com/",
     },
   };
 }
