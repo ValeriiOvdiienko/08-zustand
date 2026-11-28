@@ -1,6 +1,26 @@
 import css from "./CreateNote.module.css";
 import NoteForm from "@/components/NoteForm/NoteForm";
-
+import type { Metadata } from "next";
+//
+export const metadata: Metadata = {
+  title: "Create note",
+  description: "There are a page of NoteHub to create your first orn new note",
+  openGraph: {
+    title: "Create note",
+    description:
+      "There are a page of NoteHub to create your first orn new note",
+    images: [
+      {
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        width: 1200,
+        height: 630,
+        alt: "NoteHub app picture",
+      },
+    ],
+    url: "https://notehub.com/",
+  },
+};
+//
 export default function CreateNote() {
   return (
     <main className={css.main}>
