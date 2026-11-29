@@ -4,11 +4,12 @@ import type { Metadata } from "next";
 //
 export const metadata: Metadata = {
   title: "Create note",
-  description: "There are a page of NoteHub to create your first orn new note",
+  description:
+    "This is a NoteHub page where you can create your first or a new note.",
   openGraph: {
     title: "Create note",
     description:
-      "There are a page of NoteHub to create your first orn new note",
+      "This is a NoteHub page where you can create your first or a new note.",
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
         alt: "NoteHub app picture",
       },
     ],
-    url: "https://notehub.com/",
+    url: "https://notehub.com/notes/action/create",
   },
 };
 //
