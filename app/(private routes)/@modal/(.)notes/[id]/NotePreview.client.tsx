@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { fetchNoteById } from "@/lib/api/clientApi";
-import css from "@/app/@modal/(.)notes/[id]/NotePreview.module.css";
+import css from "@/app/(private routes)/@modal/(.)notes/[id]/NotePreview.module.css";
 import Modal from "@/components/Modal/Modal";
 
 export default function NotePreviewClient() {
