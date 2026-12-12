@@ -14,3 +14,7 @@ export interface NoteFormValues {
   content: string;
   tag: string | allowedTags;
 }
+export interface FetchNotehubResponse {
+  notes: Note[];
+  totalPages: number;
+}

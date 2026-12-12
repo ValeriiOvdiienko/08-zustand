@@ -3,10 +3,10 @@ import {
   HydrationBoundary,
   dehydrate,
 } from "@tanstack/react-query";
+import type { Metadata } from "next";
 //
-import { fetchNoteById } from "@/lib/api";
-import NotePreviewClient from "@/app/@modal/(.)notes/[id]/NotePreview.client";
-import { Metadata } from "next";
+import { fetchNoteById } from "@/lib/api/serverApi";
+import NoteDetailsClient from "@/app/(private routes)/notes/[id]/NoteDetails.client";
 export const instant = false;
 type Props = {
   params: Promise<{ id: string }>;
@@ -35,8 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 //
-const NotePreview = async ({ params }: Props) => {
-  //
+const NoteDetails = async ({ params }: Props) => {
   const { id } = await params;
   const queryClient = new QueryClient();
 
@@ -47,9 +46,9 @@ const NotePreview = async ({ params }: Props) => {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotePreviewClient />
+      <NoteDetailsClient />
     </HydrationBoundary>
   );
 };
 
-export default NotePreview;
+export default NoteDetails;

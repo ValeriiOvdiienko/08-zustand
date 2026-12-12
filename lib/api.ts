@@ -2,7 +2,7 @@ import axios from "axios";
 import type { Note, NoteFormValues } from "@/types/note";
 // функція get-запиту
 // інтерфейс відповіді get-запиту, який включає описаний інтерфейс Note
-interface FetchNotehubResponse {
+export interface FetchNotehubResponse {
   notes: Note[];
   totalPages: number;
 }
@@ -73,11 +73,3 @@ export async function fetchNoteById(id: string): Promise<Note> {
   const response = await axios.request<Note>(options);
   return response.data;
 }
-// import axios from "axios";
-
-// export const api = axios.create({
-//   baseURL: "https://notehub-public.goit.study/api",
-//   headers: {
-//     Accept: "application/json",
-//   },
-// });
